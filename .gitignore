@@ -1,0 +1,19 @@
+# Binaries
+portavaild
+portavailc
+portavaild-*
+portavailc-*
+*.exe
+
+# Key files
+*.key
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db

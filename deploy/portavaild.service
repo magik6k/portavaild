@@ -1,0 +1,24 @@
+[Unit]
+Description=PortAvail Daemon - Secure TCP Port Forwarding
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/portavaild \
+    --listen 0.0.0.0:22222 \
+    --ports 1234,5433,9042,4701 \
+    --key-file /var/lib/portavail/portavail.key
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+DynamicUser=yes
+StateDirectory=portavail
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
